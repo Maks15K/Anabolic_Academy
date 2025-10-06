@@ -1,0 +1,175 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+}
+
+header {
+    background: #333;
+    color:#e64a19;
+    padding: 10px 0;
+    text-align: center;
+}
+
+.logo {
+    display: flex;
+    align-items: left;
+    justify-content:space-between;
+}
+
+.logo-img {
+    width: 50px;  
+    height: auto;
+    margin-left: 30px;
+
+}
+.logo h1 {
+    padding-right: 50px;
+}
+
+ul {
+    list-style: none;
+}
+
+nav .logo h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 18px;
+}
+
+.nav-links li a {
+    color: white;
+    padding: 10px 20px;
+    transition: background 0.3s ease;
+    text-decoration: none;
+}
+
+.nav-links li a:hover {
+    background: #444;
+}
+
+.hero {
+    background: url('images/togy.jpg') no-repeat center center;
+    background-size: cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.hero-content h2 {
+    font-size: 50px;
+}
+.hero-content p{
+    margin-bottom: 50px;
+}
+
+.cta-btn {
+    background-color: #e64a19;
+    padding: 15px 30px;
+    color: white;
+    border-radius: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.cta-btn:hover {
+    background-color: #d84c17;
+}
+
+.split-screen {
+    display: flex;
+    align-items: center;
+    height: 500px;
+}
+.split-screen .left-side img{
+    width: 100%;
+    margin-top: 132px;
+}
+.split-screen .left-side,
+.split-screen .right-side {
+    width: 50%;
+}
+
+.split-screen img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.split-screen .right-side {
+    padding-left: 50px;
+}
+
+.split-screen h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.split-screen p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.split-screen .cta-btn {
+    background-color: #333;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-transform: uppercase;
+}
+
+.split-screen .cta-btn:hover {
+    background-color: #444;
+}
+
+.split-screen.reverse {
+    padding-top: 165px;
+    flex-direction: row-reverse;
+}
+
+.accordion-content {
+    display: none;
+    padding: 10px;
+    background-color: #eee;
+    border-radius: 5px;
+}
+
+.accordion-item {
+    margin: 10px;
+}
+
+.accordion-header {
+    background-color: #e64a19;
+    color: white;
+    padding: 10px;
+    cursor: pointer;
+    border: none;
+    width: 80%;
+    text-align: center;
+    font-size: 18px;
+    border-radius: 5px;
+}
+
+footer {
+    background-color: #333;
+    margin-top:115px ;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+}
