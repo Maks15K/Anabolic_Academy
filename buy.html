@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Buy Product - Anabolic Academy</title>
+  <link rel="stylesheet" href="styles1.css" />
+  <script>
+    function getProductName() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('product');
+    }
+    const products = {
+      'Trenbolone': {
+        image: 'images/trenbalon.png',
+        description: 'Powerful steroid known for rapid muscle growth and strength.'
+      },
+      'Dianabol': {
+        image: 'images/dianabol.jpg',
+        description: 'Popular for bulking cycles with strong strength gains.'
+      },
+      'Winstrol': {
+        image: 'images/winstrol.jpg',
+        description: 'Great for cutting cycles and improving muscle definition.'
+      },
+      'Testosterone': {
+        image: 'images/testo.jpg',
+        description: 'A cornerstone in building strength and mass, often regarded as the foundation for many athletes cycles'
+      },
+      'Oxymetholone': {
+        image: 'images/metan.jpg',
+        description: 'A potent compound, known for significant weight gain, but its crucial to be aware of potential side effects and health risks.'
+      },
+      'Nadralon': {
+        image: 'images/nadralon.jpg',
+        description: 'Renowned for its ability to enhance recovery and joint health, but like all steroids, its important to be mindful of long-term impact.'
+      }
+    };
+    function renderProduct() {
+      const name = getProductName();
+      const product = products[name];
+      if (!product) {
+        document.getElementById('main').innerHTML = '<h2>Product not found</h2>';
+        return;
+      }
+      const suggestions = Object.keys(products).filter(p => p !== name).map(p => {
+        return `<div class="product-card" style="width:200px;display:inline-block;margin:10px;vertical-align:top;">
+          <img src="${products[p].image}" alt="${p}" style="height:120px;object-fit:cover;" />
+          <h4>${p}</h4>
+          <a href="buy.html?product=${encodeURIComponent(p)}" class="cta-btn" style="padding:8px 16px;">View</a>
+        </div>`;
+      }).join('');
+      document.getElementById('main').innerHTML = `
+        <div class="buy-main">
+          <img src="${product.image}" alt="${name}" class="buy-product-img" />
+          <h2 class="buy-product-title">${name}</h2>
+          <p class="buy-product-desc">${product.description}</p>
+          <div class="buy-options">
+            <h3>Buy Options</h3>
+            <form class="buy-form">
+              <label for="qty" class="buy-label">Quantity:</label>
+              <input type="number" id="qty" name="qty" min="1" value="1" class="buy-input" />
+              <button type="submit" class="cta-btn">Buy Now</button>
+            </form>
+          </div>
+        </div>
+        <div style="margin-top:60px; margin-left:20px;">
+          <h3>Other Suggestions</h3>
+          <div>${suggestions}</div>
+        </div>
+      `;
+    }
+    document.addEventListener('DOMContentLoaded', renderProduct);
+  </script>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">
+        <img src="images/logo.jpg" alt="Anabolic Academy Logo" class="logo-img" />
+        <h1>Anabolic Academy</h1>
+        <h1></h1>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="steroids.html" class="active">Steroid Library</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="index.html#footer">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main"></main>
+  <footer>
+    <p>&copy; 2025 Anabolic Academy. All rights reserved.</p>
+  </footer>
+</body>
+</html>
