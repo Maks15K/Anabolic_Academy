@@ -23,6 +23,35 @@ document.addEventListener('DOMContentLoaded', () => {
             this.image = image;
             this.description = description;
         }
+        get name() {
+            return this._name;
+        }
+        get image() {
+            return this._image;
+        }
+        get description() {
+            return this._description;
+        }
+
+        set name(value) {
+            if (typeof value !== "string" || value.trim() === "") {
+                throw new Error("non-empty string.");
+            }
+            this._name = value;
+        }
+        set image(value) {
+            if (typeof value !== "string" || value.trim() === "") {
+                throw new Error("valid URL or non-empty string.");
+            }
+            this._image = value;
+        }
+        set description(value) {
+            if (typeof value !== "string") {
+                throw new Error("must be a string.");
+            }
+            this._description = value;
+        }
+
         render() {
             return `
                 <div class="product-card">
